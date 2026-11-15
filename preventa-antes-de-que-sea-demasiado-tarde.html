@@ -1136,6 +1136,58 @@
     nav.menu-abierto .nav-links a:last-child { border-bottom: 0; }
     nav.menu-abierto .nav-links a.activo { color: var(--rosa); }
   }
+
+  /* ===== Oferta y primera edición: versión más visual ===== */
+  .tirada {
+    position: relative; display: flex; align-items: center; gap: 28px;
+    max-width: 760px; margin: 8px auto 8px; padding: 26px 34px;
+    background: var(--verde); color: var(--crema); text-align: left;
+  }
+  .tirada-num {
+    font-family: var(--spartan); font-weight: 900; font-size: clamp(72px, 9vw, 112px);
+    line-height: 0.8; color: var(--rosa); flex-shrink: 0; letter-spacing: -0.03em;
+  }
+  .tirada-texto { font-family: var(--spartan); font-weight: 500; font-size: 19px; line-height: 1.45; color: var(--crema); }
+  .tirada-texto strong { font-weight: 800; color: var(--rosa); }
+  .preventa-card { border-width: 2px; }
+  .preventa-card-price { font-family: var(--spartan); font-weight: 900; font-size: 48px; letter-spacing: -0.02em; }
+  .preventa-card--destacada { background: var(--verde); border-color: var(--verde); }
+  .preventa-card--destacada .preventa-card-name { color: var(--rosa); }
+  .preventa-card--destacada .preventa-card-text { color: rgba(253,247,240,0.85); }
+  .preventa-card--destacada .preventa-card-price { color: var(--rosa); }
+  .preventa-card--destacada .preventa-card-cuotas { color: var(--rosa); }
+  .preventa-card--destacada .btn-verde { background: var(--rosa); color: var(--verde); }
+
+  .referides-card--primera { background: var(--rosa); border: none; padding: 30px; }
+  .referides-card--primera .referides-card-label { color: var(--verde); font-weight: 700; }
+  .beneficios { display: flex; flex-direction: column; }
+  .beneficio {
+    display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: center;
+    padding: 20px 0; border-top: 1px solid rgba(43,71,67,0.2);
+  }
+  .beneficio:first-child { border-top: none; padding-top: 6px; }
+  .beneficio-dato {
+    font-family: var(--spartan); font-weight: 900; font-size: 40px; line-height: 0.95;
+    color: var(--verde); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
+  }
+  .beneficio-dato small { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--terracota); margin-top: 6px; }
+  .beneficio-texto { font-family: var(--spartan); font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--verde-oscuro); }
+  .beneficio-texto strong { display: block; font-weight: 800; color: var(--verde); margin-bottom: 4px; }
+  .beneficio-link {
+    display: inline-block; margin-top: 10px; padding: 9px 16px; background: var(--verde); color: var(--rosa);
+    font-family: var(--spartan); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  }
+  .beneficio-link:hover { background: var(--verde-oscuro); }
+  .beneficio-texto a:not(.beneficio-link) { color: var(--verde); font-weight: 700; }
+  .invitade-precio { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .invitade-precio-nuevo { font-family: var(--spartan); font-weight: 900; font-size: 52px; line-height: 1; color: var(--rosa); letter-spacing: -0.02em; }
+  .invitade-precio-viejo { font-family: var(--spartan); font-weight: 500; font-size: 22px; color: rgba(253,247,240,0.55); text-decoration: line-through; }
+  @media (max-width: 768px) {
+    .tirada { flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px; }
+    .beneficio { grid-template-columns: 1fr; gap: 8px; }
+    .beneficio-dato { font-size: 34px; }
+    .invitade-precio-nuevo { font-size: 44px; }
+  }
 </style>
 </head>
 <body>
@@ -1181,6 +1233,10 @@
   <p class="campana-label reveal">Preventa abierta · Segunda edición</p>
   <h2 class="campana-title reveal">Elegí por dónde<br><em>entrar.</em></h2>
   <p class="campana-sub reveal">La segunda edición de <em>Antes de que sea demasiado tarde</em> y su evento performático de lanzamiento, el sábado 12 de diciembre en Ja Ja.</p>
+  <div class="tirada reveal">
+    <span class="tirada-num" aria-hidden="true">50</span>
+    <p class="tirada-texto">Es una tirada de <strong>solo 50 ejemplares.</strong> La preventa sigue abierta hasta el 30 de noviembre y los libros salen en diciembre.</p>
+  </div>
   <div class="preventa-cards reveal">
     <div class="preventa-card">
       <p class="preventa-card-name">Libro</p>
@@ -1190,7 +1246,7 @@
       <p class="preventa-card-envio">Envío de referencia: CABA y GBA aprox. $7.000 · resto del país aprox. $11.000. El costo final lo confirmamos cuando estén los libros.</p>
       <a href="https://preview.mailerlite.io/forms/1991842/201448093649995659/share" target="_blank" class="btn-verde">Quiero el libro</a>
     </div>
-    <div class="preventa-card">
+    <div class="preventa-card preventa-card--destacada">
       <p class="preventa-card-name">Libro + evento</p>
       <p class="preventa-card-text">La segunda edición y el evento performático de lanzamiento. El libro te lo llevás esa noche.</p>
       <p class="preventa-card-price">$38.000</p>
@@ -1205,7 +1261,6 @@
     </div>
   </div>
   <p class="preventa-colab reveal">Si no llegás, hay entradas a colaboración a $5.000. <a href="https://preview.mailerlite.io/forms/1991842/201448103631390419/share" target="_blank">Entrada a colaboración</a></p>
-  <p class="preventa-nota reveal">Lo que se pague hasta el jueves 5/11 ayuda a que el libro entre a imprenta. La preventa sigue abierta durante noviembre y los libros salen en diciembre.</p>
   <div class="preventa-secundarios reveal">
     <a href="https://forms.gle/V8uCSUV9foHJYHdE6" target="_blank">Apoyar el proyecto</a>
     <a href="https://preview.mailerlite.io/forms/1991842/176347366729712646/share" target="_blank">Seguir las novedades</a>
@@ -1223,16 +1278,26 @@
       <p class="referides-body">Quien ya leyó la novela elige a alguien que esté atravesando algo parecido, o que necesite una pregunta en vez de un consejo. Esa persona entra al libro y al evento con una puerta propia, y vienen juntes.</p>
     </div>
     <div class="referides-right reveal d1">
-      <div class="referides-card">
+      <div class="referides-card referides-card--primera">
         <p class="referides-card-label">Si tenés la primera edición</p>
-        <ul class="referides-lista">
-          <li><strong>Tu lugar en el evento, gratis.</strong> Solo confirmá que venís. <a href="https://preview.mailerlite.io/forms/1991842/201448106175235244/share" target="_blank">Confirmar mi lugar</a></li>
-          <li><strong>La segunda edición con 20% de descuento.</strong> <a href="https://preview.mailerlite.io/forms/1991842/201448107161945350/share" target="_blank">Quiero la mía</a></li>
-          <li><strong>Invitar a alguien.</strong> Mandale <a href="#de-mano-en-mano">el link de esta sección</a>: si compra la segunda edición, tiene su entrada al evento incluida y vienen juntes.</li>
-        </ul>
+        <div class="beneficios">
+          <div class="beneficio">
+            <p class="beneficio-dato">Gratis<small>tu entrada</small></p>
+            <p class="beneficio-texto"><strong>Tu lugar en el evento, gratis.</strong> Solo confirmá que venís.<br><a class="beneficio-link" href="https://preview.mailerlite.io/forms/1991842/201448106175235244/share" target="_blank">Confirmar mi lugar</a></p>
+          </div>
+          <div class="beneficio">
+            <p class="beneficio-dato">20% off<small>$24.000</small></p>
+            <p class="beneficio-texto"><strong>La segunda edición con 20% de descuento.</strong><a class="beneficio-link" href="https://preview.mailerlite.io/forms/1991842/201448107161945350/share" target="_blank">Quiero la mía</a></p>
+          </div>
+          <div class="beneficio">
+            <p class="beneficio-dato">Ebook<small>de regalo</small></p>
+            <p class="beneficio-texto"><strong>Invitar a alguien.</strong> Mandale <a href="#de-mano-en-mano">el link de esta sección</a>: si compra la segunda edición, tiene su entrada al evento incluida, vienen juntes y vos te llevás el ebook de regalo.</p>
+          </div>
+        </div>
       </div>
       <div class="referides-card referides-card--invitade">
         <p class="referides-card-label">Si alguien te invitó</p>
+        <p class="invitade-precio"><span class="invitade-precio-nuevo">$30.000</span><span class="invitade-precio-viejo">$38.000</span></p>
         <p class="referides-card-body">Tenés la segunda edición a <strong>$30.000 con la entrada al evento incluida</strong> (al público, libro + evento sale $38.000). En el formulario contame quién te invitó.</p>
         <a href="https://preview.mailerlite.io/forms/1991842/201448104823621427/share" target="_blank" class="btn-verde">Entrar por invitación</a>
       </div>
@@ -1267,11 +1332,19 @@
     </details>
     <details class="faq">
       <summary>¿Cuándo me llega?</summary>
-      <p>Los libros salen en diciembre. Si elegiste libro + evento, lo retirás la noche del 12/12. Si elegiste solo el libro, podés retirarlo sin costo en Villa Urquiza o recibirlo en tu casa. Como referencia, el envío sale aprox. $7.000 a CABA y GBA y aprox. $11.000 al resto del país; el costo final lo confirmamos cuando estén los libros y te escribo para coordinar.</p>
+      <p>Los libros salen en diciembre. Si elegiste libro + evento, lo retirás la noche del 12/12. Si elegiste solo el libro, podés retirarlo sin costo en Villa Urquiza, de lunes a sábado en el horario que coordinemos (tenés 10 días hábiles desde que tu libro está disponible), o recibirlo en tu casa: al pagar en Mercado Pago elegí la opción con envío. Si preferís Correo Argentino, avisame cuando me mandes el comprobante y te escribo con el costo.</p>
     </details>
     <details class="faq">
       <summary>¿Cómo pago? ¿Hay cuotas?</summary>
-      <p>Con Mercado Pago. El libro y el combo libro + evento se pueden pagar en hasta 3 cuotas sin interés.</p>
+      <p>Con Mercado Pago. El libro y el combo libro + evento se pueden pagar en hasta 3 cuotas sin interés. Las entradas al evento también se pueden pagar por transferencia al alias narrandoelcaos. Cuando pagues, respondé el mail de reserva con el comprobante y te confirmo.</p>
+    </details>
+    <details class="faq">
+      <summary>Reservé y todavía no pagué.</summary>
+      <p>Tu lugar queda guardado hasta el 30 de noviembre. Después se libera.</p>
+    </details>
+    <details class="faq">
+      <summary>¿Puedo cancelar mi compra?</summary>
+      <p>Tenés 10 días desde tu compra para arrepentirte y pedir la devolución. Pasado ese plazo la compra no se cancela, pero podés pasarle tu lugar a otra persona. Si compraste libro + evento y no podés venir, le pasás tu entrada a alguien y tu libro lo retirás después en Villa Urquiza.</p>
     </details>
     <details class="faq">
       <summary>¿Qué pasa en el evento?</summary>
@@ -1283,7 +1356,7 @@
     </details>
     <details class="faq">
       <summary>Tengo la primera edición, ¿hay algo para mí?</summary>
-      <p>Sí: tu lugar en el evento es gratis y tenés la segunda edición con 20% de descuento. Además, podés invitar a alguien. Está todo en la sección <a href="#de-mano-en-mano">«¿Tenés la primera edición?»</a>.</p>
+      <p>Sí: tu lugar en el evento es gratis y tenés la segunda edición con 20% de descuento. Además, podés invitar a alguien: si compra la segunda edición, te regalo el ebook. Está todo en la sección <a href="#de-mano-en-mano">«¿Tenés la primera edición?»</a>.</p>
     </details>
     <details class="faq">
       <summary>¿Lo puedo regalar?</summary>
